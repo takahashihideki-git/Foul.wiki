@@ -101,7 +101,7 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 
 #### path:String
 
-フォルダのパス。
+フォルダのパスを指定します。
 
 #### success:Function( path:String, files:Array )
 
@@ -141,4 +141,57 @@ https://nodejs.org/api/fs.html#fs_stat_time_values
 指定されたフォルダに含まれるフォルダとファイルの一覧の取得に失敗したときに実行されます。
 
 ## window.fileSystem.exists( settings )
+
+フォルダまたはファイルの存在をチェックします。
+
+### settings:Object
+
+    window.fileSystem.exists( {
+        path: path,
+        callback: function ( path, status ) {
+            console.log( path );
+            console.log( status );
+       }
+    } );
+
+#### path:String
+
+フォルダまたはファイルのパスを指定します。
+
+#### callback:Function( path:String, status:Boolean )
+
+存在チェックが完了したときに実行されます。チェックの結果は、引数 status で取得できます。指定したパスのフォルダまたはファイルが存在する場合、true となります。
+
 ## window.fileSystem.exec( settings )
+
+OSのコマンドを実行します。
+
+### settings:Object
+
+    window.fileSystem.exec( {
+        path: "/Users/me",
+        command: "cp foo.txt bar.txt",
+        success: function ( stdout, stderr ) {
+            console.log( stdout );
+            console.log( stderr );
+        },
+        error: function ( error ) {
+            console.log( error )
+        }
+    } );  
+
+#### path:String
+
+コマンドを実行するパス（カレントディレクトリ）を指定します。
+
+#### command: String
+
+OS で実行可能なコマンド行を指定します。
+
+#### success:function( stdout:String, stderr:String )
+
+コマンドの実行が完了したときに実行されます。コマンドの標準出力を引数 stdout で、標準エラー出力を stderr で取得できます。
+
+#### error: function( error:Object )
+
+コマンドの実行に失敗したときに実行されます。
