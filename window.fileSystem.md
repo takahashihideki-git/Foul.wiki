@@ -67,7 +67,7 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 ### settings:Object
 
     window.fileSystem.selectFolder( {
-        path: path,
+        path: "/Users/me",
         callback: function ( path ) {
             console.log( path )
   	}
@@ -83,9 +83,49 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 
 ## window.fileSystem.getFiles( settings )
 
+指定されたフォルダに含まれるフォルダとファイルの一覧を取得します。
+
+### settings:Object
+
+    window.fileSystem.getFiles( {
+        path: "/Users/me",
+        success: function ( path, files ) {
+            console.log( path );
+            console.log( files );
+        },
+        error: function ( path, error ) {
+            console.log( path );
+            console.log( err );
+        }
+    } );
+
+#### path:String
+
+フォルダのパス。
+
+#### success:Function( path:String, files:Array )
+
+指定されたフォルダに含まれるフォルダとファイルの一覧の取得に成功したときに実行されます。フォルダとファイルの一覧は、引数 files で取得できます。files は次の形式のオブジェクトの配列です。
+
+    {
+        name:"foo.txt",
+        size: 10,
+        isDirectory:false,
+        accessTime: 1434091396000
+        modifiedTime: 1434091396000        
+        changeTime: 1434091396000
+        birthTime: 1433743600000
+    }
+
+##### name:String
+##### size:Number
+##### isDirectory:Boolern
+##### accessTime,modifiedTime,changeTime,birthTime :Number
+
+https://nodejs.org/api/fs.html#fs_stat_time_values
 
 
+#### error:Function( path:String, error:Object )
 
 ## window.fileSystem.exists( settings )
 ## window.fileSystem.exec( settings )
-
