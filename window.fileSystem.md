@@ -118,14 +118,27 @@ file: プロトコルでリクエストされたローカルリソース、ま�
     }
 
 ##### name:String
+
+フォルダ名、またはファイル名
+
 ##### size:Number
+
+データサイズ (bytes)｡
+
 ##### isDirectory:Boolern
+
+ディレクトリ（フォルダ）の場合、true となります。
+
 ##### accessTime,modifiedTime,changeTime,birthTime :Number
+
+フォルダ、ファイルのタイムスタンプを、1970年1月1日午前00:00:00からの経過時間(ミリ秒)に変換した値です。
+タイムスタンプの種類については下記の定義を参照してください。
 
 https://nodejs.org/api/fs.html#fs_stat_time_values
 
-
 #### error:Function( path:String, error:Object )
+
+指定されたフォルダに含まれるフォルダとファイルの一覧の取得に失敗したときに実行されます。
 
 ## window.fileSystem.exists( settings )
 ## window.fileSystem.exec( settings )
