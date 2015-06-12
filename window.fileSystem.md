@@ -20,11 +20,11 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 
 #### path:String
 
-空文字またはフォルダのパスが指定された場合は、ファイル選択ダイアログを開き、ユーザーが指定したファイルを読み込みます。ファイルのパスが指定された場合は、ファイル選択ダイアログは開かれず、ただちに指定されたファイルを読み込みます。
+指定されない場合、またはフォルダのパスが指定された場合は、ファイル選択ダイアログを開き、ユーザーが指定したファイルを読み込みます。ファイルのパスが指定された場合は、ファイル選択ダイアログは開かれず、ただちに指定されたファイルを読み込みます。
 
-#### success:Function( path:String, data:String )
+#### success:Function( path:String, content:String )
 
-ファイルの読み込みが成功したときに実行されます。
+ファイルの読み込みが成功したときに実行されます。ファイルのデータを 引数 content で取得できます。
 
 #### error:Function( path:String, error:Object )
 
@@ -50,7 +50,7 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 
 #### path:String
 
-空文字またはフォルダのパスが指定された場合は、ファイル選択ダイアログを開き、ユーザーが指定したファイルに書き込みます。ファイルのパスが指定された場合は、ファイル選択ダイアログは開かれず、ただちに指定されたファイルに書き込みます。
+指定されない場合、またはフォルダのパスが指定された場合は、ファイル選択ダイアログを開き、ユーザーが指定したファイルに書き込みます。ファイルのパスが指定された場合は、ファイル選択ダイアログは開かれず、ただちに指定されたファイルに書き込みます。
 
 #### success:Function( path:String )
 
@@ -62,10 +62,30 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 
 ## window.fileSystem.selectFolder( settings )
 
+ユーザーが選択したフォルダのパスを取得します。
 
+### settings:Object
+
+    window.fileSystem.selectFolder( {
+        path: path,
+        callback: function ( path ) {
+            console.log( path )
+  	}
+    } );
+
+#### path:String
+
+指定されたパスを初期値として、フォルダ選択ダイアログを開きます。指定されていない場合、フォルダ選択ダイアログの初期値はシステムに依存します。
+
+#### callback:Function( path:String )
+
+ユーザーがフォルダを選択したときに実行されます。選択されたフォルダは、引数 path で取得できます。
 
 ## window.fileSystem.getFiles( settings )
+
+
+
+
 ## window.fileSystem.exists( settings )
 ## window.fileSystem.exec( settings )
-
 
