@@ -15,7 +15,8 @@ file: プロトコルでリクエストされたローカルリソース、ま�
         error: function ( path, error ) {
             console.log( path );
             console.log( error );
-        }
+        },
+        encoding: "SJIS"
     } );
 
 #### path:String
@@ -29,6 +30,21 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 #### error:Function( path:String, error:Object )
 
 ファイルの読み込みが失敗したときに実行されます。
+
+#### encoding:String
+
+ファイルから読み込むデータの文字コードを指定します。省略した場合は、utf-8 でデータを読み込みます。
+
+文字コード変換には、encoding-japanese モジュール https://www.npmjs.com/package/encoding-japanese を使用しています。
+下記の文字コード名を指定することができます。
+
+* 'UTF16'
+* 'UTF16BE'
+* 'UTF16LE'
+* 'JIS'
+* 'UTF8'
+* 'EUCJP'
+* 'SJIS'
 
 ## window.fileSystem.save( settings )
 
@@ -45,7 +61,8 @@ file: プロトコルでリクエストされたローカルリソース、ま�
         error: function ( path, error ) {
             console.log( path );
             console.log( error );
-        }
+        },
+        encoding: "SJIS"
     } );
 
 #### path:String
@@ -59,6 +76,21 @@ file: プロトコルでリクエストされたローカルリソース、ま�
 #### error:Function( path:String, error:Object )
 
 ファイルへの書き込みが失敗したときに実行されます。
+
+#### encoding:String
+
+ファイルに書き込むデータの文字コードを指定します。省略した場合は、utf-8 でデータを書き込みます。
+
+文字コード変換には、encoding-japanese モジュール https://www.npmjs.com/package/encoding-japanese を使用しています。
+下記の文字コード名を指定することができます。
+
+* 'UTF16'
+* 'UTF16BE'
+* 'UTF16LE'
+* 'JIS'
+* 'UTF8'
+* 'EUCJP'
+* 'SJIS'
 
 ## window.fileSystem.selectFolder( settings )
 
@@ -177,7 +209,8 @@ OSのコマンドを実行します。
         },
         error: function ( error ) {
             console.log( error )
-        }
+        },
+        encoding: "SJIS"
     } );  
 
 #### path:String
@@ -195,3 +228,18 @@ OS で実行可能なコマンド行を指定します。
 #### error: function( error:Object )
 
 コマンドの実行に失敗したときに実行されます。
+
+#### encoding:String
+
+標準出力、標準エラー出力の文字コードを指定します。省略した場合の文字コードは utf-8 になります。
+
+文字コード変換には、encoding-japanese モジュール https://www.npmjs.com/package/encoding-japanese を使用しています。
+下記の文字コード名を指定することができます。
+
+* 'UTF16'
+* 'UTF16BE'
+* 'UTF16LE'
+* 'JIS'
+* 'UTF8'
+* 'EUCJP'
+* 'SJIS'
